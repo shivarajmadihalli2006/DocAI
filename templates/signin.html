@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-950 text-white flex items-center justify-center min-h-screen px-4">
+
+<!-- 🌟 LOGO / BRAND (LEFT SIDE FIXED ✅) -->
+<div class="absolute top-6 left-6">
+    <h1 class="text-2xl font-bold text-yellow-400 tracking-wide">
+        DocAI
+    </h1>
+</div>
+
+<!-- 🔐 SIGN IN CARD -->
+<div class="w-full max-w-md
+            bg-gray-900/80 backdrop-blur-lg
+            p-10 rounded-[2rem]
+            border border-yellow-400/20
+            shadow-[0_0_0_1px_rgba(234,179,8,0.15),0_0_50px_rgba(234,179,8,0.1),0_20px_80px_rgba(0,0,0,0.6)]
+            hover:scale-[1.01] transition duration-300">
+
+    <!-- Title -->
+    <h2 class="text-3xl font-bold text-center text-yellow-400 mb-8">
+        Sign In
+    </h2>
+
+    <!-- FORM -->
+    <form action="/login" method="POST" autocomplete="off" class="space-y-6">
+
+        <!-- 🔒 Anti-autofill trick -->
+        <input type="text" name="fakeusernameremembered" style="display:none">
+        <input type="password" name="fakepasswordremembered" style="display:none">
+
+        <!-- Email -->
+        <div>
+            <label class="block text-sm text-gray-300 mb-1 ml-1">
+                Email
+            </label>
+            <input type="email" name="email"
+                placeholder="abc@email.com"
+                autocomplete="off"
+                required
+                class="w-full p-3 rounded-[1.2rem] bg-gray-800 border border-gray-700
+                       placeholder-gray-500
+                       focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400
+                       transition duration-300">
+        </div>
+
+        <!-- Password -->
+        <div class="relative">
+            <label class="block text-sm text-gray-300 mb-1 ml-1">
+                Password
+            </label>
+
+            <input type="password" id="password" name="password"
+                placeholder="Enter your password"
+                autocomplete="new-password"
+                required
+                class="w-full p-3 pr-10 rounded-[1.2rem] bg-gray-800 border border-gray-700
+                       placeholder-gray-500
+                       focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400
+                       transition duration-300">
+
+            <div class="text-right">
+    <a href="/forgot-password" class="text-sm text-yellow-400 hover:underline">
+        Forgot Password?
+    </a>
+</div>
+
+            <!-- 👁 Toggle -->
+            <span onclick="togglePassword()"
+                  class="absolute right-4 top-10 cursor-pointer text-gray-400 hover:text-yellow-400 transition">
+                👁
+            </span>
+        </div>
+
+        <!-- Button -->
+        <button type="submit"
+            class="w-full bg-yellow-400 text-black py-3
+                   rounded-[2rem] font-semibold
+                   shadow-[0_0_25px_rgba(234,179,8,0.25)]
+                   hover:bg-yellow-300 hover:scale-[1.02] transition duration-300">
+            Sign In
+        </button>
+
+    </form>
+
+    <!-- Redirect -->
+    <p class="text-center text-gray-400 text-sm mt-6">
+        Don't have an account?
+        <a href="/signup" class="text-yellow-400 hover:underline">Sign Up</a>
+    </p>
+
+    <!-- Back -->
+    <div class="text-center mt-4">
+        <a href="/" class="text-gray-400 hover:text-white text-sm transition">
+            ← Back to Home
+        </a>
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    const field = document.getElementById("password");
+    field.type = field.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+Project Title: Document Comparison System
+
+This system allows users to upload documents.
+Users can store multiple versions of files.
+It helps in comparing two versions of documents.
+
+Features:
+- Upload files
+- Store versions
+- Compare documents

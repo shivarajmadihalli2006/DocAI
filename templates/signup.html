@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-950 text-white flex items-center justify-center min-h-screen px-4">
+
+<!-- 🌟 LOGO (LEFT) -->
+<div class="absolute top-6 left-6">
+    <h1 class="text-2xl font-bold text-yellow-400 tracking-wide">
+        DocAI
+    </h1>
+</div>
+
+<!-- 📝 SIGN UP CARD -->
+<div class="w-full max-w-md 
+            bg-gray-900/80 backdrop-blur-lg 
+            p-10 rounded-[2rem] 
+            border border-yellow-400/20
+            shadow-[0_0_0_1px_rgba(234,179,8,0.15),0_0_40px_rgba(234,179,8,0.15),0_20px_80px_rgba(0,0,0,0.6)]
+            hover:scale-[1.01] transition duration-300">
+
+    <!-- Title -->
+    <h2 class="text-3xl font-bold text-center text-yellow-400 mb-8">
+        Create Account
+    </h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="bg-red-500/20 text-red-400 p-3 rounded mb-4 text-center">
+            {{ messages[0] }}
+        </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- FORM -->
+    <form action="/register" method="POST" class="space-y-5">
+
+        <!-- Name -->
+        <div>
+            <label class="block text-sm text-gray-300 mb-1 ml-1">
+                Full Name
+            </label>
+            <input type="text" name="name"
+                placeholder="John Doe"
+                required
+                class="w-full p-3 rounded-[1.2rem] bg-gray-800 border border-gray-700 
+                       placeholder-gray-500
+                       focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 
+                       transition duration-300">
+        </div>
+
+        <!-- Email -->
+        <div>
+            <label class="block text-sm text-gray-300 mb-1 ml-1">
+                Email
+            </label>
+            <input type="email" name="email"
+                placeholder="abc@email.com"
+                required
+                class="w-full p-3 rounded-[1.2rem] bg-gray-800 border border-gray-700 
+                       placeholder-gray-500
+                       focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 
+                       transition duration-300">
+        </div>
+
+        <!-- Password -->
+        <div>
+            <label class="block text-sm text-gray-300 mb-1 ml-1">
+                Password
+            </label>
+            <input type="password" name="password"
+                placeholder="Enter your password"
+                required
+                class="w-full p-3 rounded-[1.2rem] bg-gray-800 border border-gray-700 
+                       placeholder-gray-500
+                       focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 
+                       transition duration-300">
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+            <label class="block text-sm text-gray-300 mb-1 ml-1">
+                Confirm Password
+            </label>
+            <input type="password" name="confirm"
+                placeholder="Confirm your password"
+                required
+                class="w-full p-3 rounded-[1.2rem] bg-gray-800 border border-gray-700 
+                       placeholder-gray-500
+                       focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 
+                       transition duration-300">
+        </div>
+
+        <!-- Button -->
+        <button type="submit"
+            class="w-full bg-yellow-400 text-black py-3 
+                   rounded-[2rem] font-semibold 
+                   shadow-[0_0_25px_rgba(234,179,8,0.25)]
+                   hover:bg-yellow-300 hover:scale-[1.02] transition duration-300">
+            Sign Up
+        </button>
+
+    </form>
+
+    <!-- Redirect -->
+    <p class="text-center text-gray-400 text-sm mt-6">
+        Already have an account?
+        <a href="/signin" class="text-yellow-400 hover:underline">Sign In</a>
+    </p>
+
+    <!-- Back -->
+    <div class="text-center mt-4">
+        <a href="/" class="text-gray-400 hover:text-white text-sm transition">
+            ← Back to Home
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+Project Title: Smart Document Comparison System
+
+This system allows users to upload and manage documents online.
+Users can store multiple versions of files easily.
+It helps in comparing document versions and tracking changes.
+
+Features:
+- Upload files
+- Store versions
+- Compare documents
+- View file content
+- Show similarity percentage

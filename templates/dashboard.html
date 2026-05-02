@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        function showSection(section) {
+            document.getElementById("create").classList.add("hidden");
+            document.getElementById("documents").classList.add("hidden");
+            document.getElementById("settings").classList.add("hidden");
+            document.getElementById("profile").classList.add("hidden");
+
+            document.getElementById(section).classList.remove("hidden");
+        }
+
+        function showForm() {
+            document.getElementById("createCard").classList.add("hidden");
+            document.getElementById("createForm").classList.remove("hidden");
+        }
+    </script>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+<!-- 🔝 NAVBAR -->
+<nav class="flex flex-col md:flex-row justify-between items-center bg-gray-800 px-4 md:px-6 py-4 gap-3 md:gap-0">
+    
+    <h1 class="text-xl font-bold text-yellow-400">DocAI</h1>
+
+    <div class="flex flex-col md:flex-row items-center gap-3 md:gap-4 w-full md:w-auto">
+        <span class="text-gray-300 text-center md:text-left">Hi, {{ name }}</span>
+
+        <a href="/logout" class="w-full md:w-auto">
+            <button class="w-full md:w-auto bg-red-500 px-4 py-2 rounded hover:bg-red-400">
+                Logout
+            </button>
+        </a>
+    </div>
+</nav>
+
+<div class="flex flex-col md:flex-row">
+
+    <!-- 📂 SIDEBAR -->
+    <div class="w-full md:w-64 bg-gray-800 min-h-auto md:min-h-screen p-5 space-y-4">
+
+        <button onclick="showSection('create')" class="w-full text-left bg-gray-700 p-3 rounded hover:bg-gray-600">
+            ➕ Create New
+        </button>
+
+        <button onclick="showSection('documents')" class="w-full text-left bg-gray-700 p-3 rounded hover:bg-gray-600">
+            📁 My Documents
+        </button>
+
+        <button onclick="showSection('settings')" class="w-full text-left bg-gray-700 p-3 rounded hover:bg-gray-600">
+            ⚙️ Settings
+        </button>
+
+        <button onclick="showSection('profile')" class="w-full text-left bg-gray-700 p-3 rounded hover:bg-gray-600">
+            👤 Profile
+        </button>
+
+    </div>
+
+    <!-- 📄 MAIN CONTENT -->
+    <div class="flex-1 p-4 md:p-6 w-full">
+
+        <!-- 🔹 CREATE NEW -->
+        <div id="create">
+
+            <div id="createCard"
+                 onclick="showForm()"
+                 class="cursor-pointer bg-gray-800 w-full md:w-80 h-72 md:h-80 mx-auto flex flex-col items-center justify-center rounded-xl hover:bg-gray-700 hover:scale-105 transition duration-300 shadow-lg">
+
+                <img src="{{ url_for('static', filename='CreateNew.png') }}"
+                     alt="Create Folder"
+                     class="w-32 md:w-40 h-32 md:h-40 object-contain mb-4">
+
+                <p class="text-gray-300 text-center text-base md:text-lg font-semibold">
+                    Create New Folder
+                </p>
+
+            </div>
+
+            <div id="createForm" class="hidden mt-6 w-full md:w-80 mx-auto">
+
+                <form action="/create-folder" method="POST" class="space-y-3">
+
+                    <input type="text" name="folder_name"
+                        placeholder="Enter Folder Name"
+                        required
+                        class="w-full p-2 rounded bg-gray-700 border border-gray-600">
+
+                    <button type="submit"
+                        class="w-full bg-yellow-400 text-black py-2 rounded hover:bg-yellow-300">
+                        Create Folder
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- 🔹 MY DOCUMENTS -->
+        <div id="documents" class="hidden">
+
+            <h2 class="text-xl md:text-2xl text-yellow-400 mb-4">My Documents</h2>
+
+            {% if folders %}
+                <div class="space-y-3">
+                    {% for f in folders %}
+
+                    <div class="bg-gray-700 p-3 rounded flex flex-col md:flex-row justify-between items-start md:items-center gap-2 hover:bg-gray-600">
+
+                        <!-- 📁 OPEN -->
+                        <a href="/folder/{{ f.id }}" class="flex-1 break-words">
+                            {{ f.name }}
+                        </a>
+
+                        <!-- 🗑 DELETE -->
+                        <form action="/delete-folder/{{ f.id }}" method="POST"
+                              onsubmit="return confirm('Delete this folder and all files?')">
+
+                            <button class="text-red-400 hover:text-red-300 text-sm">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-gray-400">No folders created yet</p>
+            {% endif %}
+
+        </div>
+
+        <!-- 🔹 SETTINGS -->
+        <div id="settings" class="hidden">
+
+            <h2 class="text-xl md:text-2xl text-yellow-400 mb-4">Settings</h2>
+
+            <button class="w-full md:w-auto bg-gray-700 px-4 py-2 rounded hover:bg-gray-600">
+                Toggle Theme (Dark / Light)
+            </button>
+
+        </div>
+
+        <!-- 🔹 PROFILE -->
+        <!-- 🔹 PROFILE -->
+<div id="profile" class="hidden">
+
+    <h2 class="text-2xl text-yellow-400 mb-6">Profile</h2>
+
+    <div class="bg-gray-800 p-6 rounded-xl max-w-md">
+
+        <!-- Avatar -->
+        <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-full bg-yellow-400 flex items-center justify-center text-black font-bold text-xl">
+                {{ name[0] }}
+            </div>
+            <div>
+                <p class="text-lg font-semibold">{{ name }}</p>
+                <p class="text-gray-400 text-sm">{{ email if email else "user@email.com" }}</p>
+            </div>
+        </div>
+
+        <!-- Info -->
+        <div class="space-y-2 text-gray-300 text-sm">
+            <p><span class="text-gray-500">Account Type:</span> Free User</p>
+            <p><span class="text-gray-500">Joined:</span> Recently</p>
+        </div>
+
+        Button
+        <button class="mt-5 w-full bg-yellow-400 text-black py-2 rounded hover:bg-yellow-300">
+            Edit Profile
+        </button>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
